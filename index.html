@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="./styles.css?v=home-doors">
-<script type="module" src="./app.js"></script>
+<script type="module" src="./projects-app.js"></script>
 <style>
 .astha-footer { overflow: clip; padding-block: clamp(52px,8vw,110px) 26px; background: radial-gradient(ellipse at 90% 0%,#30241e 0%,#1a1818 54%); color: #f2efec; }
 .footer-hero { position: relative; }
@@ -39,6 +39,32 @@
 @media(max-width:600px) { .footer-directory { grid-template-columns: 1fr 1fr; } .footer-directory > div { grid-column: 1/-1; } }
 @media(prefers-reduced-motion:reduce) { .footer-status::before { animation: none; } }
 </style>
+<style>
+.door-preview { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:20px; min-height:136px; margin:0 0 24px; padding:18px clamp(18px,4vw,48px); border:1px solid var(--line); border-radius:18px; background:linear-gradient(120deg,#fbfaf8,#e8e4e0); box-shadow:inset 0 1px #fff; }
+.door-preview h3 { margin-top:6px; font-size:clamp(24px,3vw,38px); }
+.door-preview ul { display:grid; gap:5px; list-style:none; margin:0; padding:0; }
+.door-preview li { display:flex; align-items:center; gap:10px; }
+.door-preview li::before { content:'\2713'; flex:none; display:grid; place-items:center; width:22px; height:22px; color:white; background:#6b4f4f; border-radius:50%; font-size:12px; }
+.door-preview-copy,.door-preview ul { animation:rise .3s var(--ease) both; }
+.work-shell .project-door { overflow:visible; display:block; padding:0; text-align:left; border-radius:28px 58px 14px 14px; transform-style:preserve-3d; }
+.work-shell .project-door::before { content:none; }
+.door-room,.door-leaf { position:absolute; inset:0; border-radius:inherit; }
+.door-room { overflow:hidden; background:radial-gradient(ellipse at 65% 56%,#f4ddab 0%,#8d6746 32%,#261b16 78%); box-shadow:inset 10px 0 24px #000a,inset 0 0 0 6px #2b2112a0; }
+.door-leaf { display:grid; align-content:space-between; gap:10px; padding:clamp(12px,2vw,24px); background:repeating-linear-gradient(90deg,#fff0 0 9px,#fff1 10px,#0002 12px),linear-gradient(145deg,var(--door-color),var(--door-dark)); box-shadow:inset 0 0 0 4px #ffffff35,inset 6px 0 14px #0008,4px 0 0 #211911; transform-origin:left center; transition:transform .46s var(--ease); backface-visibility:hidden; }
+.door-leaf strong { justify-self:start; }
+.door-handle { display:block; width:clamp(26px,4vw,48px); height:10px; justify-self:end; border-radius:999px; background:linear-gradient(#fff1c8,#d0a861 62%,#8d632f); box-shadow:0 3px 4px #0007; }
+@media(hover:hover) { .project-door:hover .door-leaf { transform:rotateY(-18deg); } }
+.project-door:focus-visible .door-leaf,.project-door.is-peeking .door-leaf { transform:rotateY(-20deg); }
+.project-door.is-opening .door-leaf { transform:rotateY(-103deg); }
+.project-door.is-opening { z-index:2; }
+.case-sections { display:grid; gap:16px; margin-block:22px; }
+.case-sections section { padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--surface); animation:rise .35s var(--ease) both; }
+.case-sections section:nth-child(2) { animation-delay:.06s; }
+.case-sections section:nth-child(3) { animation-delay:.12s; }
+.case-sections h3 { font-size:21px; margin-bottom:8px; }
+@media(max-width:650px) { .door-preview { grid-template-columns:1fr; gap:12px; } }
+@media(prefers-reduced-motion:reduce) { .project-door:hover .door-leaf,.project-door:focus-visible .door-leaf,.project-door.is-peeking .door-leaf,.project-door.is-opening .door-leaf { transform:none; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -48,8 +74,9 @@
 <div class="hero-copy"><p class="meta entrance">Developer &amp; designer</p><h1 class="entrance" id="hero-title">Astha Raut</h1><div class="role entrance"><span id="role">Fullstack Developer</span></div><p class="intro entrance">I build thoughtful interfaces, write for the web, and bring design and development together.</p><div class="actions entrance"><a class="pill primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a><button class="pill secondary" id="ability-open">My ability card</button></div></div>
 <figure class="portrait"><img src="./images/astha-portrait.jpeg" width="864" height="1152" alt="Astha Raut"></figure>
 </section>
-<section id="work" class="section work-shell"><div class="shell reveal"><p class="meta">Portfolio</p><h2>Selected work</h2><p>Open a door to explore a concept project in development, design, or content.</p>
+<section id="work" class="section work-shell"><div class="shell reveal"><p class="meta">Portfolio</p><h2>Selected work</h2><p>Hover or focus to preview. On a touchscreen, tap once to preview and again to enter.</p>
 <div class="filter" role="group" aria-label="Filter projects"><span id="filter-indicator" aria-hidden="true"></span><button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="stack">Full Stack</button><button aria-pressed="false" data-filter="design">UI/UX Design</button><button aria-pressed="false" data-filter="content">Content &amp; Marketing</button></div>
+<div id="door-preview" class="door-preview" aria-label="Project preview"></div>
 <div id="projects" class="projects"></div><noscript>Enable JavaScript to explore the interactive project demos.</noscript>
 </div></section>
 <div id="background" class="shell bio section"><div class="story-heading reveal"><p class="meta">Background</p><h2>My story</h2></div>
