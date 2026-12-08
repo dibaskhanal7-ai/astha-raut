@@ -5,32 +5,19 @@ const settings = {
   // Enter the issuer’s exact public verification URLs when available.
   credentialUrls: {}
 };
+// Add project entries to each door when the work is ready to publish.
 const projects = [
-  { id:'001', category:'stack', title:'Journey planner', symbol:'↗', stack:['JavaScript','HTML','CSS'], detail:'A travel planning prototype that turns a trip length into a simple daily outline. It demonstrates the interface for a future full-stack itinerary tool.', demo:'<label>Trip duration <input type="number" min="1" max="14" value="3" data-field></label>' },
-  { id:'002', category:'design', title:'Trip discovery', symbol:'⌖', stack:['UI/UX','Interaction design','CSS'], detail:'An interface concept for sorting trip ideas by traveler preference. The demo highlights how simple categories can make browsing easier.', demo:'<label>Travel style <select data-field><option>Culture</option><option>Nature</option><option>Adventure</option></select></label>' },
-  { id:'003', category:'content', title:'Travel newsletter', symbol:'✉', stack:['Email marketing','Content writing','HTML'], detail:'A writing and email concept that adapts a newsletter subject line to the reader’s interests.', demo:'<label>Newsletter topic <select data-field><option>Local food</option><option>Weekend escapes</option><option>Hiking</option></select></label>' },
-  { id:'004', category:'content', title:'Editorial planner', symbol:'≡', stack:['Blog marketing','Content planning','JavaScript'], detail:'A planning prototype for preparing a short sequence of blog posts around one topic.', demo:'<label>Editorial theme <input value="Responsible travel" maxlength="70" data-field></label>' }
+  {id:'001',category:'stack',area:'Web & App Development',preview:['Web interfaces','Application development','Responsive layouts'],work:[]},
+  {id:'002',category:'design',area:'UI/UX Design',preview:['User flows','Wireframes','Interface design'],work:[]},
+  {id:'003',category:'content',area:'Content & Marketing',preview:['Content writing','Blog marketing','Email marketing'],work:[]},
+  {id:'004',category:'content',area:'Content & Marketing',preview:['Editorial planning','Content structure','Campaign planning'],work:[]}
 ];
-
-// Replace these concept notes with project scope, implementation, and outcomes as work is added.
-const projectNotes = {
-  '001': { area:'Web & app development', line:'From trip inputs to a daily itinerary', preview:['Trip duration input','Generate a day-by-day outline','Check limits and defaults'], sections:[['The problem','An empty itinerary makes it hard to decide how much to plan for each day.'],['What the prototype does','Choose a trip length between one and fourteen days to generate a day-by-day outline. The browser validates the input and updates the itinerary without reloading.'],['Next steps','Add destinations, editable activities, saved trips, and a backend when the concept advances.']] },
-  '002': { area:'UI/UX design', line:'Help travelers narrow their options', preview:['Define traveler preferences','Design a short selection flow','Update recommendations in place'], sections:[['The problem','A long list of trip ideas can make it hard to find a starting point.'],['What the prototype does','Select culture, nature, or adventure to see a matching recommendation. The interface keeps the choice and its result together.'],['Next steps','Test the categories with travelers, add real trip listings, and refine the flow on mobile.']] },
-  '003': { area:'Content & email marketing', line:'Give each newsletter a clear angle', preview:['Choose a reader interest','Generate a topic-led subject line','Preview the copy immediately'], sections:[['The problem','One generic subject line can miss what different readers came to learn.'],['What the prototype does','Choose a travel topic and see it reflected in a subject-line example. The demo illustrates a simple editorial workflow without sending email.'],['Next steps','Create full email variants and compare subject lines using campaign data once available.']] },
-  '004': { area:'Blog & editorial planning', line:'Turn one theme into a short series', preview:['Enter an editorial theme','Create three related article angles','Review the sequence before drafting'], sections:[['The problem','One broad topic can be difficult to turn into a useful, connected sequence of posts.'],['What the prototype does','Enter a theme to generate an introductory article, a tips piece, and a follow-up FAQ. The result updates as the theme changes.'],['Next steps','Add keyword research, draft briefs, and schedule posts once a publishing plan is available.']] }
-};
-
 const credentials = [
   { title:'AI Fluency Framework & Foundations', id:'fwhw9ud5b7iw' },
   { title:'Claude 101', id:'gfsb25fxzp4c' }
 ];
-const labels = {stack:'Full Stack Concept', design:'UI/UX Design', content:'Content & Marketing'};
 const drawer = select('#drawer');
 const ability = select('#ability');
-const portfolioSource = new URL('./projects-app.js', location.href);
-const [repo] = location.pathname.split('/').filter(Boolean);
-const owner = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '';
-const source = owner ? 'https://github.com/' + owner + '/' + (repo || owner + '.github.io') + '/blob/main/projects-app.js' : portfolioSource.href;
 const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 function openDrawer(markup) {
   select('#drawer-content').innerHTML = markup;
@@ -48,10 +35,10 @@ function renderProjects(category) {
   tapped = null;
   const visible = projects.filter((project) => category === 'all' || project.category === category);
   gallery.innerHTML = visible.map((project) => {
-    const notes = projectNotes[project.id];
-    return `<button class="project project-door" data-project="${project.id}" aria-haspopup="dialog" aria-label="${escape(project.title)}: ${escape(notes.area)}">
+
+    return `<button class="project project-door" data-project="${project.id}" aria-haspopup="dialog" aria-label="Door ${project.id}: ${escape(project.area)}">
       <span class="door-room" aria-hidden="true"></span>
-      <span class="door-leaf" aria-hidden="true"><span class="door-number meta">${project.id}</span><strong>${escape(project.title)}</strong><span class="door-handle"></span><span class="door-category meta">${escape(notes.area)}</span></span>
+      <span class="door-leaf" aria-hidden="true"><span class="door-number meta">${project.id}</span><span class="door-handle"></span></span>
     </button>`;
   }).join('');
   showPreview(visible[0].id);
@@ -59,8 +46,8 @@ function renderProjects(category) {
 function showPreview(id) {
   if (previewed === id) return;
   previewed = id;
-  const notes = projectNotes[id];
-  preview.innerHTML = `<div class="door-preview-copy"><p class="meta">${escape(notes.line)}</p><h3>${escape(notes.area)}</h3></div><ul>${notes.preview.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>`;
+  const notes = projects.find((project) => project.id === id);
+  preview.innerHTML = `<div class="door-preview-copy"><h3>${escape(notes.area)}</h3></div><ul>${notes.preview.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>`;
 }
 function alignFilter() {
   const active = select('.filter [aria-pressed="true"]');
@@ -81,32 +68,12 @@ new ResizeObserver(alignFilter).observe(select('.filter'));
 document.fonts.ready.then(alignFilter);
 renderProjects('all');
 alignFilter();
-const tripIdeas = {Culture:'Old town walks and local museums',Nature:'Botanical gardens and scenic lookouts',Adventure:'Day hikes and guided rafting'};
 function showProject(project) {
-  const notes = projectNotes[project.id];
-  const caseStudy = '<div class="case-sections">' + notes.sections.map(([title, body]) => '<section><h3>' + escape(title) + '</h3><p>' + escape(body) + '</p></section>').join('') + '</div>';
-  openDrawer('<p class="meta">Concept project · ' + project.id + '</p><h2 id="drawer-title">' + project.title + '</h2><p>' + escape(project.detail) + '</p>' + caseStudy + '<ul class="chips">' + project.stack.map((skill) => '<li>' + skill + '</li>').join('') + '</ul><div class="actions"><button class="pill primary" id="demo-toggle" aria-controls="demo" aria-expanded="false">Live demo</button><a class="pill secondary" href="' + escape(source) + '" target="_blank" rel="noopener">' + (owner ? 'GitHub source' : 'Demo source') + ' ↗</a></div><div class="demo" id="demo" hidden>' + project.demo + '<output aria-live="polite"></output></div>');
-  const toggle = select('#demo-toggle');
-  const demo = select('#demo');
-  const field = demo.querySelector('[data-field]');
-  const output = demo.querySelector('output');
-  function updateDemo() {
-    const value = field.value.trim();
-    const days = Math.max(1, Math.min(14, Number(value) || 1));
-    const results = {
-      '001': () => Array.from({length:days}, (_, i) => 'Day ' + (i + 1) + ' — ' + ['Explore locally','Plan an outdoor visit','Make time for local food'][i % 3]).join(' · '),
-      '002': () => tripIdeas[value],
-      '003': () => 'This weekend’s travel inspiration: ' + value,
-      '004': () => value ? ['Getting started with ', 'Three practical tips for ', 'Common questions about '].map((prefix) => prefix + value).join(' · ') : 'Enter a theme to generate ideas.'
-    };
-    output.textContent = results[project.id]();
-  }
-  field.addEventListener('input', updateDemo);
-  toggle.addEventListener('click', () => {
-    demo.hidden = !demo.hidden;
-    toggle.setAttribute('aria-expanded', String(!demo.hidden));
-    if (!demo.hidden) { updateDemo(); field.focus(); }
-  });
+  const entries = project.work.map(({title, detail}) =>
+    '<section><h3>' + escape(title) + '</h3><p>' + escape(detail) + '</p></section>'
+  ).join('');
+  openDrawer('<p class="meta">Door ' + project.id + '</p><h2 id="drawer-title">' + escape(project.area) + '</h2>' +
+    (entries ? '<div class="case-sections">' + entries + '</div>' : '<p>Project details will be added here.</p>'));
 }
 gallery.addEventListener('pointerover', (event) => {
   const door = event.target.closest('.project-door');
@@ -266,4 +233,3 @@ form.addEventListener('submit', async (event) => {
   contactStatus.classList.remove('confirmed');
   requestAnimationFrame(() => contactStatus.classList.add('confirmed'));
 });
-
