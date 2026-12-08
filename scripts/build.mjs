@@ -1,7 +1,7 @@
 import { access, cp, mkdir, readFile, rm } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
-const files = ['index.html','styles.css','app.js','images'];
+const files = ['index.html','styles.css','app.js','projects-app.js','images'];
 const output = resolve('dist');
 const html = await readFile('index.html','utf8');
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
@@ -14,8 +14,10 @@ for (const [,url] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     await access(asset);
   }
 }
-const syntax = spawnSync(process.execPath,['--check','app.js'],{stdio:'inherit'});
-if (syntax.status !== 0) throw new Error('JavaScript syntax check failed');
+for (const script of ['app.js','projects-app.js']) {
+  const syntax = spawnSync(process.execPath,['--check',script],{stdio:'inherit'});
+  if (syntax.status !== 0) throw new Error('JavaScript syntax check failed: ' + script);
+}
 await rm(output,{recursive:true,force:true});
 await mkdir(output);
 for (const file of files) await cp(file,resolve(output,file),{recursive:true});
