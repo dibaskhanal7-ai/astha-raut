@@ -7,10 +7,10 @@ const settings = {
 };
 // Add project entries to each door when the work is ready to publish.
 const projects = [
-  {id:'001',category:'stack',area:'Web & App Development',preview:['Web interfaces','Application development','Responsive layouts'],work:[]},
-  {id:'002',category:'design',area:'UI/UX Design',preview:['User flows','Wireframes','Interface design'],work:[]},
-  {id:'003',category:'content',area:'Content & Marketing',preview:['Content writing','Blog marketing','Email marketing'],work:[]},
-  {id:'004',category:'content',area:'Content & Marketing',preview:['Editorial planning','Content structure','Campaign planning'],work:[]}
+  {"id":"001","category":"stack","label":"Web Developer","area":"Web Development","preview":["Responsive pages","Frontend and backend","Launch and performance"],"ideas":[["Responsive portfolio","Show the live site, mobile layouts, and the accessibility or performance improvements you made."],["Full-stack web tool","Show a user flow, the interface, the API or database, and a demo."]],"work":[]},
+  {"id":"002","category":"stack","label":"App Developer","area":"App Development","preview":["App flows","Interactive screens","Testing and iteration"],"ideas":[["Mobile app prototype","Show the problem, the main screens, and a short walkthrough of the core flow."],["Working app","Include the platform, your contribution, testing notes, and a demo or download link."]],"work":[]},
+  {"id":"003","category":"design","label":"UI/UX Designer","area":"UI/UX Design","preview":["User research","Wireframes and flows","Prototypes and testing"],"ideas":[["UX redesign","Show the research, before-and-after screens, and how feedback changed the design."],["Interactive prototype","Include the user journey, key decisions, and a link to the prototype."]],"work":[]},
+  {"id":"004","category":"content","label":"Graphic Designer","area":"Graphic Design","preview":["Visual identity","Social campaign assets","Content & Marketing"],"ideas":[["Brand identity","Show a logo, type and colour choices, and how the identity works across formats."],["Content & Marketing","Show campaign graphics, the audience and message, and engagement results if available."]],"work":[]}
 ];
 const credentials = [
   { title:'AI Fluency Framework & Foundations', id:'fwhw9ud5b7iw' },
@@ -33,12 +33,12 @@ function renderProjects(category) {
   clearTimeout(openingTimer);
   opening = null;
   tapped = null;
-  const visible = projects.filter((project) => category === 'all' || project.category === category);
+  const visible = projects.filter((project) => category === 'all' || project.category === category || (category === 'design' && project.id === '004'));
   gallery.innerHTML = visible.map((project) => {
 
-    return `<button class="project project-door" data-project="${project.id}" aria-haspopup="dialog" aria-label="Door ${project.id}: ${escape(project.area)}">
+    return `<button class="project project-door" data-project="${project.id}" aria-haspopup="dialog" aria-label="Door ${project.id}: ${escape(project.label)}">
       <span class="door-room" aria-hidden="true"></span>
-      <span class="door-leaf" aria-hidden="true"><span class="door-number meta">${project.id}</span><span class="door-handle"></span></span>
+      <span class="door-leaf" aria-hidden="true"><span class="door-number meta">${project.id}</span><span class="door-plaque">${escape(project.label)}</span><span class="door-handle"></span></span>
     </button>`;
   }).join('');
   showPreview(visible[0].id);
@@ -73,7 +73,7 @@ function showProject(project) {
     '<section><h3>' + escape(title) + '</h3><p>' + escape(detail) + '</p></section>'
   ).join('');
   openDrawer('<p class="meta">Door ' + project.id + '</p><h2 id="drawer-title">' + escape(project.area) + '</h2>' +
-    (entries ? '<div class="case-sections">' + entries + '</div>' : '<p>Project details will be added here.</p>'));
+    (entries ? '<div class="case-sections">' + entries + '</div>' : '<h3 class="suggestion-title">What to include</h3><div class="case-sections">' + project.ideas.map(([title, detail]) => '<section><h3>' + escape(title) + '</h3><p>' + escape(detail) + '</p></section>').join('') + '</div>'));
 }
 gallery.addEventListener('pointerover', (event) => {
   const door = event.target.closest('.project-door');
