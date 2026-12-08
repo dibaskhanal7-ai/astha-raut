@@ -14,4 +14,3 @@ createServer(async (request,response) => {
   } catch { response.writeHead(404).end('Not found'); }
 }).listen(port,'127.0.0.1',() => console.log('Preview: http://127.0.0.1:' + port));
 
-

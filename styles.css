@@ -10,4 +10,3 @@ dialog{border:0;padding:0;background:transparent;color:var(--ink);width:min(92%,
 @media(max-width:920px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.hero,.bio,.contact-grid{grid-template-columns:1fr}.hero{padding-block:48px;min-height:0}.hero h1{font-size:48px}.portrait{max-width:270px}.section{padding-block:56px}.mast nav{gap:8px}.project{min-height:170px;padding:14px}.project strong{font-size:20px}}@media(max-width:370px){.projects{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.waiting{opacity:1;transform:none}.ability-card{transform:none}}
 
-

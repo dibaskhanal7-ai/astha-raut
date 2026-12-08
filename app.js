@@ -2,14 +2,14 @@ const select = (selector) => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const settings = {
   email: '',
-  // Enter the issuer's exact public verification URLs when available.
+  // Enter the issuer’s exact public verification URLs when available.
   credentialUrls: {}
 };
 const projects = [
-  { id:'001', category:'stack', title:'Journey planner', symbol:'?', stack:['JavaScript','HTML','CSS'], detail:'A travel planning prototype that turns a trip length into a simple daily outline. It demonstrates the interface for a future full-stack itinerary tool.', demo:'<label>Trip duration <input type="number" min="1" max="14" value="3" data-field></label>' },
-  { id:'002', category:'design', title:'Trip discovery', symbol:'?', stack:['UI/UX','Interaction design','CSS'], detail:'An interface concept for sorting trip ideas by traveler preference. The demo highlights how simple categories can make browsing easier.', demo:'<label>Travel style <select data-field><option>Culture</option><option>Nature</option><option>Adventure</option></select></label>' },
-  { id:'003', category:'content', title:'Travel newsletter', symbol:'?', stack:['Email marketing','Content writing','HTML'], detail:'A writing and email concept that adapts a newsletter subject line to the reader's interests.', demo:'<label>Newsletter topic <select data-field><option>Local food</option><option>Weekend escapes</option><option>Hiking</option></select></label>' },
-  { id:'004', category:'content', title:'Editorial planner', symbol:'�', stack:['Blog marketing','Content planning','JavaScript'], detail:'A planning prototype for preparing a short sequence of blog posts around one topic.', demo:'<label>Editorial theme <input value="Responsible travel" maxlength="70" data-field></label>' }
+  { id:'001', category:'stack', title:'Journey planner', symbol:'↗', stack:['JavaScript','HTML','CSS'], detail:'A travel planning prototype that turns a trip length into a simple daily outline. It demonstrates the interface for a future full-stack itinerary tool.', demo:'<label>Trip duration <input type="number" min="1" max="14" value="3" data-field></label>' },
+  { id:'002', category:'design', title:'Trip discovery', symbol:'⌖', stack:['UI/UX','Interaction design','CSS'], detail:'An interface concept for sorting trip ideas by traveler preference. The demo highlights how simple categories can make browsing easier.', demo:'<label>Travel style <select data-field><option>Culture</option><option>Nature</option><option>Adventure</option></select></label>' },
+  { id:'003', category:'content', title:'Travel newsletter', symbol:'✉', stack:['Email marketing','Content writing','HTML'], detail:'A writing and email concept that adapts a newsletter subject line to the reader’s interests.', demo:'<label>Newsletter topic <select data-field><option>Local food</option><option>Weekend escapes</option><option>Hiking</option></select></label>' },
+  { id:'004', category:'content', title:'Editorial planner', symbol:'≡', stack:['Blog marketing','Content planning','JavaScript'], detail:'A planning prototype for preparing a short sequence of blog posts around one topic.', demo:'<label>Editorial theme <input value="Responsible travel" maxlength="70" data-field></label>' }
 ];
 const credentials = [
   { title:'AI Fluency Framework & Foundations', id:'fwhw9ud5b7iw' },
@@ -53,7 +53,7 @@ renderProjects('all');
 alignFilter();
 const tripIdeas = {Culture:'Old town walks and local museums',Nature:'Botanical gardens and scenic lookouts',Adventure:'Day hikes and guided rafting'};
 function showProject(project) {
-  openDrawer('<p class="meta">Concept project � ' + project.id + '</p><h2 id="drawer-title">' + project.title + '</h2><p>' + project.detail + '</p><ul class="chips">' + project.stack.map((skill) => '<li>' + skill + '</li>').join('') + '</ul><div class="actions"><button class="pill primary" id="demo-toggle" aria-controls="demo" aria-expanded="false">Live demo</button><a class="pill secondary" href="' + escape(source) + '" target="_blank" rel="noopener">' + (owner ? 'GitHub source' : 'Demo source') + ' ?</a></div><div class="demo" id="demo" hidden>' + project.demo + '<output aria-live="polite"></output></div>');
+  openDrawer('<p class="meta">Concept project · ' + project.id + '</p><h2 id="drawer-title">' + project.title + '</h2><p>' + project.detail + '</p><ul class="chips">' + project.stack.map((skill) => '<li>' + skill + '</li>').join('') + '</ul><div class="actions"><button class="pill primary" id="demo-toggle" aria-controls="demo" aria-expanded="false">Live demo</button><a class="pill secondary" href="' + escape(source) + '" target="_blank" rel="noopener">' + (owner ? 'GitHub source' : 'Demo source') + ' ↗</a></div><div class="demo" id="demo" hidden>' + project.demo + '<output aria-live="polite"></output></div>');
   const toggle = select('#demo-toggle');
   const demo = select('#demo');
   const field = demo.querySelector('[data-field]');
@@ -62,10 +62,10 @@ function showProject(project) {
     const value = field.value.trim();
     const days = Math.max(1, Math.min(14, Number(value) || 1));
     const results = {
-      '001': () => Array.from({length:days}, (_, i) => 'Day ' + (i + 1) + ' - ' + ['Explore locally','Plan an outdoor visit','Make time for local food'][i % 3]).join(' � '),
+      '001': () => Array.from({length:days}, (_, i) => 'Day ' + (i + 1) + ' — ' + ['Explore locally','Plan an outdoor visit','Make time for local food'][i % 3]).join(' · '),
       '002': () => tripIdeas[value],
-      '003': () => 'This weekend's travel inspiration: ' + value,
-      '004': () => value ? ['Getting started with ', 'Three practical tips for ', 'Common questions about '].map((prefix) => prefix + value).join(' � ') : 'Enter a theme to generate ideas.'
+      '003': () => 'This weekend’s travel inspiration: ' + value,
+      '004': () => value ? ['Getting started with ', 'Three practical tips for ', 'Common questions about '].map((prefix) => prefix + value).join(' · ') : 'Enter a theme to generate ideas.'
     };
     output.textContent = results[project.id]();
   }
@@ -146,7 +146,7 @@ async function copy(value) {
   return copied;
 }
 select('#credentials').innerHTML = credentials.map(({title,id}) =>
-  '<article class="record"><h3>' + escape(title) + '</h3><span>Anthropic � Apr 2026</span><div class="actions"><button class="pill" data-copy="' + id + '" aria-label="Copy credential ID ' + id + '"><code class="meta">' + id + '</code> Copy</button><button class="pill secondary" data-credential="' + id + '">Show credential ?</button><span role="status" class="badge" hidden></span></div></article>'
+  '<article class="record"><h3>' + escape(title) + '</h3><span>Anthropic · Apr 2026</span><div class="actions"><button class="pill" data-copy="' + id + '" aria-label="Copy credential ID ' + id + '"><code class="meta">' + id + '</code> Copy</button><button class="pill secondary" data-credential="' + id + '">Show credential ↗</button><span role="status" class="badge" hidden></span></div></article>'
 ).join('');
 select('#credentials').addEventListener('click', async ({target}) => {
   const button = target.closest('button');
@@ -161,7 +161,7 @@ select('#credentials').addEventListener('click', async ({target}) => {
   } else {
     const credential = credentials.find(({id}) => id === button.dataset.credential);
     const url = settings.credentialUrls[credential.id];
-    openDrawer('<p class="meta">Anthropic � Apr 2026</p><h2 id="drawer-title">' + escape(credential.title) + '</h2><p>Credential ID <code>' + credential.id + '</code></p>' + (url ? '<div class="actions"><a class="pill primary" href="' + escape(url) + '" target="_blank" rel="noopener">Verify with issuer ?</a></div>' : '<p>The public issuer verification link has yet to be added.</p>'));
+    openDrawer('<p class="meta">Anthropic · Apr 2026</p><h2 id="drawer-title">' + escape(credential.title) + '</h2><p>Credential ID <code>' + credential.id + '</code></p>' + (url ? '<div class="actions"><a class="pill primary" href="' + escape(url) + '" target="_blank" rel="noopener">Verify with issuer ↗</a></div>' : '<p>The public issuer verification link has yet to be added.</p>'));
   }
 });
 const form = select('#contact-form');
@@ -200,5 +200,4 @@ form.addEventListener('submit', async (event) => {
   contactStatus.classList.remove('confirmed');
   requestAnimationFrame(() => contactStatus.classList.add('confirmed'));
 });
-
 

@@ -21,4 +21,3 @@ await mkdir(output);
 for (const file of files) await cp(file,resolve(output,file),{recursive:true});
 console.log('Build complete. Local assets, anchors, and JavaScript syntax checked.');
 
-
