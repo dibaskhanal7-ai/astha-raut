@@ -9,7 +9,7 @@ if (new Set(ids).size !== ids.length) throw new Error('Duplicate HTML ID');
 for (const [,url] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
   if (url.startsWith('#') && !ids.includes(url.slice(1))) throw new Error('Broken anchor ' + url);
   if (url.startsWith('./')) {
-    const asset = resolve(url);
+    const asset = resolve(url.split(/[?#]/,1)[0]);
     if (!asset.startsWith(process.cwd() + sep)) throw new Error('Asset escapes project directory');
     await access(asset);
   }
