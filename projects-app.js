@@ -27,10 +27,10 @@ const credentials = [
 const labels = {stack:'Full Stack Concept', design:'UI/UX Design', content:'Content & Marketing'};
 const drawer = select('#drawer');
 const ability = select('#ability');
-const portfolioSource = new URL('./app.js', location.href);
+const portfolioSource = new URL('./projects-app.js', location.href);
 const [repo] = location.pathname.split('/').filter(Boolean);
 const owner = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '';
-const source = owner ? 'https://github.com/' + owner + '/' + (repo || owner + '.github.io') + '/blob/main/app.js' : portfolioSource.href;
+const source = owner ? 'https://github.com/' + owner + '/' + (repo || owner + '.github.io') + '/blob/main/projects-app.js' : portfolioSource.href;
 const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 function openDrawer(markup) {
   select('#drawer-content').innerHTML = markup;
