@@ -7,10 +7,10 @@ const settings = {
 };
 // Add project entries to each door when the work is ready to publish.
 const projects = [
-  {"id":"001","category":"stack","label":"Web Developer","area":"Web Development","preview":["Responsive pages","Frontend and backend","Launch and performance"],"ideas":[["Responsive portfolio","Show the live site, mobile layouts, and the accessibility or performance improvements you made."],["Full-stack web tool","Show a user flow, the interface, the API or database, and a demo."]],"work":[]},
-  {"id":"002","category":"stack","label":"App Developer","area":"App Development","preview":["App flows","Interactive screens","Testing and iteration"],"ideas":[["Mobile app prototype","Show the problem, the main screens, and a short walkthrough of the core flow."],["Working app","Include the platform, your contribution, testing notes, and a demo or download link."]],"work":[]},
+  {"id":"001","category":"web","label":"Web Developer","area":"Web Development","preview":["Responsive pages","Frontend and backend","Launch and performance"],"ideas":[["Responsive portfolio","Show the live site, mobile layouts, and the accessibility or performance improvements you made."],["Full-stack web tool","Show a user flow, the interface, the API or database, and a demo."]],"work":[]},
+  {"id":"002","category":"app","label":"App Developer","area":"App Development","preview":["App flows","Interactive screens","Testing and iteration"],"ideas":[["Mobile app prototype","Show the problem, the main screens, and a short walkthrough of the core flow."],["Working app","Include the platform, your contribution, testing notes, and a demo or download link."]],"work":[]},
   {"id":"003","category":"design","label":"UI/UX Designer","area":"UI/UX Design","preview":["User research","Wireframes and flows","Prototypes and testing"],"ideas":[["UX redesign","Show the research, before-and-after screens, and how feedback changed the design."],["Interactive prototype","Include the user journey, key decisions, and a link to the prototype."]],"work":[]},
-  {"id":"004","category":"content","label":"Graphic Designer","area":"Graphic Design","preview":["Visual identity","Social campaign assets","Content & Marketing"],"ideas":[["Brand identity","Show a logo, type and colour choices, and how the identity works across formats."],["Content & Marketing","Show campaign graphics, the audience and message, and engagement results if available."]],"work":[]}
+  {"id":"004","category":"content","label":"Content Strategist","area":"Content Strategy","preview":["Audience research","Editorial planning","Content & Marketing"],"ideas":[["Editorial strategy","Show the audience, content pillars, sample briefs, and an editorial calendar."],["Content & Marketing campaign","Include the campaign goal, channel choices, sample content, and results if available."]],"work":[]}
 ];
 const credentials = [
   { title:'AI Fluency Framework & Foundations', id:'fwhw9ud5b7iw' },
@@ -33,7 +33,7 @@ function renderProjects(category) {
   clearTimeout(openingTimer);
   opening = null;
   tapped = null;
-  const visible = projects.filter((project) => category === 'all' || project.category === category || (category === 'design' && project.id === '004'));
+  const visible = projects.filter((project) => category === 'all' || project.category === category);
   gallery.innerHTML = visible.map((project) => {
 
     return `<button class="project project-door" data-project="${project.id}" aria-haspopup="dialog" aria-label="Door ${project.id}: ${escape(project.label)}">
@@ -56,7 +56,17 @@ function alignFilter() {
   indicator.style.height = active.offsetHeight + 'px';
   indicator.style.transform = 'translate(' + active.offsetLeft + 'px,' + active.offsetTop + 'px)';
 }
-select('.filter').addEventListener('click', ({ target }) => {
+const filterGroup = select('.filter');
+for (const button of filterGroup.querySelectorAll('button[data-filter]:not([data-filter="all"])')) button.remove();
+for (const project of projects) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.dataset.filter = project.category;
+  button.setAttribute('aria-pressed', 'false');
+  button.textContent = project.label;
+  filterGroup.append(button);
+}
+filterGroup.addEventListener('click', ({ target }) => {
   const button = target.closest('[data-filter]');
   if (!button || button.getAttribute('aria-pressed') === 'true') return;
   select('.filter [aria-pressed="true"]').setAttribute('aria-pressed', 'false');
