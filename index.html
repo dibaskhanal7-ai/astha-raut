@@ -109,6 +109,12 @@
 #experience h2 { font-size:clamp(21px,2.5vw,30px); margin:0 0 4px; }
 .experience-date { display:inline-block; color:var(--muted); font-size:13px; margin-inline-start:6px; white-space:nowrap; }
 </style>
+<style>
+.hero .portrait.portrait-cutout { align-self:end; justify-self:center; width:min(100%,455px); max-width:none; aspect-ratio:auto; padding:0; margin:0; border:0; border-radius:0; background:transparent; box-shadow:none; transform:none; }
+.hero .portrait.portrait-cutout::after { content:none; }
+.hero .portrait.portrait-cutout img { display:block; width:100%; height:auto; border-radius:0; clip-path:polygon(7.87% 100.00%,7.06% 97.83%,6.37% 93.40%,6.02% 86.89%,6.13% 80.90%,6.60% 75.87%,7.06% 71.53%,7.87% 66.06%,8.45% 62.59%,9.61% 59.29%,10.76% 56.51%,12.27% 54.69%,14.00% 53.82%,16.90% 52.69%,18.29% 51.30%,18.17% 49.74%,17.13% 48.61%,16.78% 47.14%,17.36% 45.40%,18.75% 43.58%,20.14% 41.93%,22.11% 40.02%,23.15% 37.50%,23.96% 34.81%,25.12% 31.86%,26.04% 29.34%,27.20% 27.00%,27.89% 24.74%,28.01% 22.57%,28.70% 20.23%,29.98% 18.23%,31.37% 16.49%,32.99% 14.67%,35.30% 12.67%,37.73% 11.28%,40.05% 10.07%,42.48% 9.38%,44.91% 9.11%,47.45% 9.55%,49.42% 9.11%,51.50% 8.85%,54.05% 9.03%,56.60% 9.46%,59.26% 10.24%,61.92% 11.46%,63.77% 12.85%,65.51% 14.32%,67.01% 16.49%,67.94% 18.66%,68.87% 20.83%,69.68% 23.26%,70.37% 25.61%,70.95% 28.04%,71.53% 30.64%,71.53% 32.90%,71.18% 34.64%,71.88% 36.72%,72.80% 38.72%,74.31% 40.54%,74.77% 41.84%,74.19% 43.32%,73.26% 44.27%,73.50% 45.40%,74.65% 46.53%,75.00% 47.66%,73.84% 48.70%,74.54% 49.83%,77.31% 51.13%,79.75% 52.00%,83.22% 52.78%,85.88% 54.08%,87.62% 55.99%,89.58% 60.16%,90.74% 64.58%,91.78% 69.97%,93.17% 75.61%,94.33% 81.16%,95.14% 86.72%,94.56% 90.80%,95.14% 93.14%,94.79% 96.70%,95.37% 100.00%); }
+@media(max-width:680px) { .hero .portrait.portrait-cutout { width:min(84%,300px); } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -116,7 +122,7 @@
 <main id="main">
 <section id="home" class="shell hero" aria-labelledby="hero-title">
 <div class="hero-copy"><p class="meta entrance">Developer &amp; designer</p><h1 class="entrance" id="hero-title">Astha Raut</h1><div class="role entrance"><span id="role">Fullstack Developer</span></div><p class="intro entrance">I build thoughtful interfaces, write for the web, and bring design and development together.</p><div class="actions entrance"><a class="pill primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a><button class="pill secondary" id="ability-open">My ability card</button></div></div>
-<figure class="portrait"><img src="./images/astha-portrait.jpeg" width="864" height="1152" alt="Astha Raut"></figure>
+<figure class="portrait portrait-cutout"><img src="./images/astha-portrait.jpeg" width="864" height="1152" alt="Astha Raut"></figure>
 </section>
 <section id="work" class="section work-shell"><div class="shell reveal"><p class="meta">Portfolio</p><h2>Selected work</h2><p>Hover or focus to preview a category. On a touchscreen, tap once to preview and again to open.</p>
 <div class="filter" role="group" aria-label="Filter projects"><span id="filter-indicator" aria-hidden="true"></span><button aria-pressed="true" data-filter="all">All</button></div>
