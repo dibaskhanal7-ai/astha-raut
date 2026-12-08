@@ -103,6 +103,12 @@
 .education-info dd { margin:0; color:var(--muted); overflow-wrap:anywhere; }
 #education .education-date { color:var(--muted); margin-top:5px; font-size:11px; }
 </style>
+<style>
+.experience-header { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:12px 0; }
+.experience-logo { display:block; box-sizing:border-box; width:118px; height:46px; padding:7px; object-fit:contain; background:#fff; border:1px solid var(--line); border-radius:9px; }
+#experience h2 { font-size:clamp(21px,2.5vw,30px); margin:0 0 4px; }
+.experience-date { display:inline-block; color:var(--muted); font-size:13px; margin-inline-start:6px; white-space:nowrap; }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -118,7 +124,13 @@
 <div id="projects" class="projects"></div><noscript>Enable JavaScript to explore the interactive project demos.</noscript>
 </div></section>
 <div id="background" class="shell bio section"><div class="story-heading reveal"><p class="meta">Background</p><h2>My story</h2></div>
-<section class="reveal"><p class="meta">Experience</p><h2>Himalayan Social Journey</h2><p>Information Technology Associate</p><p>Associated skills include web and front-end development, user experience design, blog and email marketing, project planning, and Canva.</p></section>
+<section id="experience" class="reveal"><p class="meta">Experience</p>
+  <div class="experience-header">
+    <img class="experience-logo" src="https://hsj.com.np/uploads/0000/1/2025/12/14/hsj-logo1.svg" alt="" width="118" height="46" loading="lazy" decoding="async">
+    <div><h2>Himalayan Social Journey</h2><p>Information Technology Associate <span class="experience-date"><time datetime="2025">2025</time>–<time datetime="2026">2026</time></span></p></div>
+  </div>
+  <p>Associated skills include web and front-end development, user experience design, blog and email marketing, project planning, and Canva.</p>
+</section>
 <section class="reveal"><p class="meta">Skills</p><h2>Capabilities</h2><ul class="chips"><li>React</li><li>Node.js</li><li>UI/UX Design (UED)</li><li>Content Writing</li><li>Blog &amp; Email Marketing</li><li>Anthropic AI Fluency</li></ul></section>
 <section id="education" class="reveal"><h2>Education</h2>
 <ul class="records education-list">
